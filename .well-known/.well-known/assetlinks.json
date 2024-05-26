@@ -1,0 +1,14 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "br.com.brasilparalelo.clube",
+            "sha256_cert_fingerprints": [
+                "67:82:38:43:EE:2F:FA:12:D0:18:CF:4B:C0:BB:16:A0:C7:DD:F2:7B:2A:5B:E0:15:93:43:69:34:47:F4:52:75"
+            ]
+        }
+    }
+]
