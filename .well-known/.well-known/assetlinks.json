@@ -5,7 +5,7 @@
         ],
         "target": {
             "namespace": "android_app",
-            "package_name": "br.com.brasilparalelo.clube",
+            "package_name": "br.com.sualuz.app",
             "sha256_cert_fingerprints": [
                 "C0:AE:47:8C:19:60:C6:3A:A8:06:FF:E0:C7:D5:25:3F:F7:B8:8B:BF:16:DC:21:8D:F9:6B:75:1F:3D:7B:5E:93"
             ]
