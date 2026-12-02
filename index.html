@@ -996,7 +996,7 @@
     // =========================================
 
     const CONFIG = {
-      scheme: 'sualuz',
+      scheme: 'appluz',
       androidPackage: 'br.com.sualuz.app',
 
       androidStore:
@@ -1193,11 +1193,8 @@
     function openAndroid() {
       const fallbackUrl = encodeURIComponent(getFallbackUrl());
 
-      const search = window.location.search;
-
       const intentUrl =
-        `intent://open/${encodeURIComponent(currentResource)}` +
-        `${search && !search.includes('fallback=1') ? search : ''}` +
+        `intent://app/${encodeURIComponent(currentResource)}` +
         `#Intent;scheme=${CONFIG.scheme};` +
         `package=${CONFIG.androidPackage};` +
         `S.browser_fallback_url=${fallbackUrl};end`;
@@ -1228,7 +1225,7 @@
       );
 
       const appUrl =
-        `${CONFIG.scheme}://open/${encodeURIComponent(currentResource)}` +
+        `${CONFIG.scheme}://app/${encodeURIComponent(currentResource)}` +
         window.location.search;
 
       window.location.href = appUrl;
