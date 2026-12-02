@@ -1,0 +1,1313 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#352052">
+
+  <title>Sua Luz | Energia para todos</title>
+
+  <!-- Tipografia semelhante à identidade visual da Sua Luz -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --purple: #352052;
+      --purple-dark: #29163F;
+      --pink: #EC45B2;
+      --orange: #FF8A18;
+      --text: #38264F;
+      --muted: #71677D;
+      --background: #FAF9FC;
+      --white: #FFFFFF;
+      --gradient: linear-gradient(105deg, #EC32B1 0%, #FF8A18 100%);
+      --shadow: 0 12px 35px rgba(53, 32, 82, .12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* HEADER */
+
+    .header {
+      height: 76px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,.035);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 37px;
+      letter-spacing: -2px;
+      color: var(--purple);
+    }
+
+    .brand-mark {
+      background: var(--purple);
+      color: var(--pink);
+      padding: 0 10px;
+      border-radius: 10px 5px 10px 5px;
+      transform: skew(-8deg);
+      line-height: 1.1;
+    }
+
+    .brand-mark span {
+      display: block;
+      transform: skew(8deg);
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .navigation a {
+      color: var(--pink);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      transition: opacity .2s;
+    }
+
+    .navigation a:hover {
+      opacity: .7;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-button {
+      background: var(--pink);
+      color: white;
+      border-radius: 30px;
+      padding: 14px 25px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .account-link {
+      color: var(--pink);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 570px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(53,32,82,.88) 0%,
+          rgba(53,32,82,.68) 48%,
+          rgba(53,32,82,.08) 100%
+        ),
+        url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1800&q=85')
+        center 40% / cover no-repeat;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 1280px;
+      margin: auto;
+      padding: 70px 6%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      color: white;
+    }
+
+    .eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #FFB4E2;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(43px, 5.5vw, 68px);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #FF8BD0;
+    }
+
+    .hero-description {
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 440px;
+      color: rgba(255,255,255,.9);
+    }
+
+    .hero-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pink);
+      color: white;
+      padding: 16px 38px;
+      border-radius: 40px;
+      margin-top: 30px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-3px);
+      background: #D82D9D;
+    }
+
+    /* FEATURE PANEL */
+
+    .feature-wrapper {
+      position: relative;
+      z-index: 2;
+      margin: -65px auto 0;
+      padding: 0 6%;
+      max-width: 1400px;
+    }
+
+    .feature-panel {
+      background: var(--purple);
+      border-radius: 20px;
+      padding: 42px 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature {
+      text-align: center;
+      color: white;
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      margin: 0 auto 13px;
+      color: var(--pink);
+    }
+
+    .feature-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: #FF648A;
+      line-height: 1.25;
+    }
+
+    /* CONTENT */
+
+    .section {
+      max-width: 1280px;
+      margin: auto;
+      padding: 105px 6%;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.15;
+      margin-bottom: 25px;
+      font-weight: 700;
+      background: var(--gradient);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .download-section {
+      background: var(--background);
+      padding: 85px 6%;
+    }
+
+    .download-content {
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    /* PHONE MOCKUP */
+
+    .phone-area {
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle, #F2DDF0 0%, transparent 68%);
+    }
+
+    .phone {
+      width: 235px;
+      height: 455px;
+      background: #17121E;
+      border: 7px solid #211A29;
+      border-radius: 38px;
+      padding: 10px;
+      box-shadow: 0 25px 55px rgba(53,32,82,.24);
+      transform: rotate(-5deg);
+      position: relative;
+    }
+
+    .phone-screen {
+      background: #F8F5FB;
+      border-radius: 26px;
+      height: 100%;
+      overflow: hidden;
+      padding: 25px 14px;
+    }
+
+    .phone-notch {
+      width: 75px;
+      height: 15px;
+      border-radius: 20px;
+      background: #17121E;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .phone-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--purple);
+      margin-top: 15px;
+    }
+
+    .phone-greeting {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .phone-card {
+      margin-top: 13px;
+      background: var(--purple);
+      border-radius: 14px;
+      padding: 17px 12px;
+      color: white;
+    }
+
+    .phone-card small {
+      font-size: 9px;
+      opacity: .8;
+    }
+
+    .phone-card strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 22px;
+    }
+
+    .phone-item {
+      background: white;
+      padding: 14px 10px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--purple);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(53,32,82,.05);
+    }
+
+    .phone-item span {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    /* STORE BUTTONS */
+
+    .store-buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .store-button {
+      min-width: 175px;
+      min-height: 62px;
+      background: var(--purple);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      transition: transform .2s, background .2s;
+    }
+
+    .store-button:hover {
+      transform: translateY(-3px);
+      background: var(--purple-dark);
+    }
+
+    .store-button svg {
+      width: 29px;
+      height: 29px;
+      flex-shrink: 0;
+    }
+
+    .store-button small {
+      display: block;
+      font-size: 10px;
+      opacity: .8;
+    }
+
+    .store-button strong {
+      display: block;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .store-button.hidden {
+      display: none;
+    }
+
+    /* CONTEXT CARD */
+
+    .context-card {
+      background: white;
+      border: 1px solid #EDE8F1;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 28px;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .context-icon {
+      color: var(--pink);
+      font-size: 22px;
+    }
+
+    .context-card strong {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+    }
+
+    .context-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    /* RETRY */
+
+    .retry-button {
+      background: none;
+      border: none;
+      color: var(--pink);
+      text-decoration: underline;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    /* STATUS */
+
+    .status-message {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      color: var(--purple);
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    .status-message.visible {
+      display: flex;
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid #F3CDE7;
+      border-top-color: var(--pink);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: var(--purple);
+      color: white;
+      padding: 55px 6% 30px;
+    }
+
+    .footer-content {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .footer .brand {
+      color: white;
+    }
+
+    .footer-description {
+      color: rgba(255,255,255,.7);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    .copyright {
+      max-width: 1150px;
+      margin: 35px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.55);
+      font-size: 11px;
+    }
+
+    /* INVALID RESOURCE */
+
+    .error-banner {
+      display: none;
+      background: #FFF0F6;
+      border: 1px solid #F5C8E0;
+      border-radius: 12px;
+      padding: 16px;
+      color: #A52C70;
+      margin-top: 22px;
+      font-size: 14px;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .navigation {
+        gap: 16px;
+      }
+
+      .navigation a {
+        font-size: 14px;
+      }
+
+      .download-content {
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header {
+        height: 68px;
+        padding: 0 20px;
+      }
+
+      .navigation {
+        display: none;
+      }
+
+      .header-button {
+        padding: 11px 17px;
+        font-size: 15px;
+      }
+
+      .account-link {
+        display: none;
+      }
+
+      .hero {
+        min-height: 530px;
+        background-position: 62% center;
+      }
+
+      .hero-content {
+        padding: 55px 25px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .feature-wrapper {
+        margin-top: -35px;
+        padding: 0 18px;
+      }
+
+      .feature-panel {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 30px 15px;
+        gap: 28px 12px;
+      }
+
+      .feature h3 {
+        font-size: 18px;
+      }
+
+      .section {
+        padding: 65px 24px;
+      }
+
+      .download-section {
+        padding: 65px 24px;
+      }
+
+      .download-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .phone-area {
+        min-height: 400px;
+      }
+
+      .phone {
+        width: 210px;
+        height: 405px;
+      }
+
+      .store-buttons {
+        flex-direction: column;
+      }
+
+      .store-button {
+        width: 100%;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .feature h3 {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <a href="https://sualuz.com.br/" class="brand">
+      <div class="brand-mark"><span>LUZ</span></div>
+    </a>
+
+    <nav class="navigation">
+      <a href="https://sualuz.com.br/">Para você</a>
+      <a href="https://sualuz.com.br/">Para sua empresa</a>
+      <a href="https://sualuz.com.br/">Sobre nós</a>
+      <a href="https://sualuz.com.br/">Perguntas</a>
+      <a href="https://sualuz.com.br/">Blog</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="https://sualuz.com.br/" class="header-button">
+        Mude para a LUZ
+      </a>
+      <a href="https://sualuz.com.br/" class="account-link">
+        Acesse sua conta ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-copy">
+
+        <div class="eyebrow">Aplicativo Sua Luz</div>
+
+        <h1 id="hero-title">
+          Sua energia na palma da mão.
+          <span>Mais controle, mais economia.</span>
+        </h1>
+
+        <p class="hero-description" id="hero-description">
+          Consulte suas faturas, acompanhe seu consumo e tenha
+          todas as informações da sua energia em um só lugar.
+        </p>
+
+        <a href="#download" class="hero-button">
+          Conheça o aplicativo
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE PANEL -->
+
+  <div class="feature-wrapper">
+    <div class="feature-panel">
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="6" y="3" width="12" height="18" rx="2"/>
+            <path d="M10 7h4M10 17h4"/>
+            <path d="m10 12 1.5 1.5L15 10"/>
+          </svg>
+        </div>
+        <h3>Consulte suas faturas com facilidade</h3>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8"/>
+            <path d="M2 12h4M18 12h4"/>
+            <circle cx="12" cy="12" r="6"/>
+          </svg>
+        </div>
+        <h3>Acompanhe seu consumo de energia</h3>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19V5M4 19h17"/>
+            <path d="m7 15 4-5 3 2 5-7"/>
+          </svg>
+        </div>
+        <h3>Veja sua previsão de consumo</h3>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 11.5a7.5 7.5 0 0 1-11.8 6.1L4 19l1.4-3.5A7.5 7.5 0 1 1 20 11.5Z"/>
+            <path d="M9 11h.01M15 11h.01"/>
+          </svg>
+        </div>
+        <h3>Fale com nossa equipe</h3>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INTRODUCTION -->
+
+  <section class="section">
+    <h2 class="section-title">
+      Somos a LUZ. Uma nova maneira de se relacionar com energia.
+    </h2>
+
+    <p class="section-subtitle">
+      Chega de complicação na hora de entender sua conta de energia.
+      Com a LUZ, você tem acesso fácil às suas informações,
+      acompanha seu consumo e conta com mais transparência.
+    </p>
+  </section>
+
+  <!-- DOWNLOAD -->
+
+  <section class="download-section" id="download">
+
+    <div class="download-content">
+
+      <!-- APP MOCKUP -->
+
+      <div class="phone-area">
+        <div class="phone">
+
+          <div class="phone-notch"></div>
+
+          <div class="phone-screen">
+
+            <div class="phone-logo">LUZ.</div>
+
+            <div class="phone-greeting">
+              Olá! Bem-vindo à sua energia.
+            </div>
+
+            <div class="phone-card">
+              <small>Seu consumo de energia</small>
+              <strong>Em acompanhamento</strong>
+              <small>Consulte suas informações no aplicativo</small>
+            </div>
+
+            <div class="phone-item">
+              Minha fatura
+              <span>Consulte suas contas</span>
+            </div>
+
+            <div class="phone-item">
+              Meu consumo
+              <span>Acompanhe sua energia</span>
+            </div>
+
+            <div class="phone-item">
+              Atendimento
+              <span>Estamos aqui para ajudar</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- DOWNLOAD CONTENT -->
+
+      <div class="download-info">
+
+        <div class="eyebrow">Aplicativo Sua Luz</div>
+
+        <h2 class="section-title">
+          Tenha a LUZ sempre com você.
+        </h2>
+
+        <p class="section-subtitle">
+          Baixe gratuitamente o aplicativo e tenha mais praticidade
+          para acompanhar sua energia, suas faturas e sua economia.
+        </p>
+
+        <div class="context-card">
+          <div class="context-icon">✦</div>
+
+          <div>
+            <strong id="resource-title">
+              Tudo sobre sua energia em um só lugar.
+            </strong>
+
+            <p id="resource-description">
+              Acesse o aplicativo e aproveite todas as funcionalidades.
+            </p>
+          </div>
+        </div>
+
+        <div class="status-message" id="status-message">
+          <div class="spinner"></div>
+          <span>Tentando abrir o aplicativo...</span>
+        </div>
+
+        <div class="error-banner" id="error-banner">
+          Não foi possível identificar o conteúdo solicitado.
+        </div>
+
+        <div class="store-buttons" id="store-buttons">
+
+          <a
+            class="store-button"
+            id="android-button"
+            href="https://play.google.com/store/apps/details?id=br.com.sualuz.app&hl=pt_BR"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.6 2.8c-.4.4-.6 1-.6 1.8v14.8c0 .8.2 1.4.6 1.8l9-9.1z"/>
+              <path d="m13.5 12 2.4-2.4 4.2 2.4c.8.5.8 1.3 0 1.8l-4.2 2.4z"/>
+              <path d="m13.5 12-9.9 9.2c.5.2 1.1.1 1.8-.2l10.5-5.8z"/>
+              <path d="m13.5 12 2.4-2.4L5.4 3.8c-.7-.4-1.3-.4-1.8-.2z"/>
+            </svg>
+
+            <span>
+              <small>DISPONÍVEL NO</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+
+          <a
+            class="store-button"
+            id="ios-button"
+            href="https://apps.apple.com/br/app/sua-luz/id1644930247"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.4 12.8c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.6 0-3.1.9-4 2.3-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.3.9-1.3 1.2-2.6 1.2-2.7-.1 0-2.3-.9-2.3-4zM14.1 6.2c.6-.8 1-1.9.9-3-1 .1-2.2.7-2.9 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.2-.5 2.9-1.3z"/>
+            </svg>
+
+            <span>
+              <small>BAIXE NA</small>
+              <strong>App Store</strong>
+            </span>
+          </a>
+
+        </div>
+
+        <button class="retry-button" id="retry-button" type="button">
+          Já tenho o aplicativo? Tentar abrir novamente
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-content">
+
+      <div>
+        <div class="brand">
+          <div class="brand-mark"><span>LUZ</span></div>
+        </div>
+
+        <p class="footer-description">
+          Sua energia. Seu controle.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://sualuz.com.br/">Para você</a>
+        <a href="https://sualuz.com.br/">Sobre nós</a>
+        <a href="https://sualuz.com.br/">Perguntas</a>
+        <a href="https://sualuz.com.br/">Blog</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © Sua Luz. Todos os direitos reservados.
+      <a href="https://sualuz.com.br/" style="color:white">
+        sualuz.com.br
+      </a>
+    </div>
+
+  </footer>
+
+  <script>
+    // =========================================
+    // CONFIGURAÇÕES
+    // =========================================
+
+    const CONFIG = {
+      scheme: 'sualuz',
+      androidPackage: 'br.com.sualuz.app',
+
+      androidStore:
+        'https://play.google.com/store/apps/details?id=br.com.sualuz.app&hl=pt_BR',
+
+      iosStore:
+        'https://apps.apple.com/br/app/sua-luz/id1644930247',
+
+      fallbackDelay: 1800
+    };
+
+    // =========================================
+    // RECURSOS DO APP
+    // =========================================
+
+    const RESOURCES = {
+      fatura: {
+        title: 'Consulte suas faturas',
+        description:
+          'Acesse suas contas, acompanhe seus pagamentos e tenha suas informações sempre disponíveis.'
+      },
+
+      consumo: {
+        title: 'Acompanhe seu consumo',
+        description:
+          'Visualize seu histórico de consumo e acompanhe suas informações de energia.'
+      },
+
+      perfil: {
+        title: 'Seu perfil na LUZ',
+        description:
+          'Acesse seus dados e gerencie suas informações pelo aplicativo.'
+      },
+
+      'pix-automatico': {
+        title: 'Facilite seus pagamentos',
+        description:
+          'Conheça as opções disponíveis para gerenciar seus pagamentos.'
+      },
+
+      medidor: {
+        title: 'Acompanhe seu medidor',
+        description:
+          'Acesse as informações do seu medidor e acompanhe seus dados.'
+      }
+    };
+
+    // =========================================
+    // ELEMENTOS
+    // =========================================
+
+    const elements = {
+      title: document.getElementById('hero-title'),
+      description: document.getElementById('hero-description'),
+      resourceTitle: document.getElementById('resource-title'),
+      resourceDescription:
+        document.getElementById('resource-description'),
+      status: document.getElementById('status-message'),
+      error: document.getElementById('error-banner'),
+      androidButton: document.getElementById('android-button'),
+      iosButton: document.getElementById('ios-button'),
+      retryButton: document.getElementById('retry-button')
+    };
+
+    let currentResource = null;
+    let currentPlatform = 'desktop';
+    let appOpenAttempted = false;
+    let appOpened = false;
+    let fallbackTimer = null;
+
+    // =========================================
+    // IDENTIFICAÇÃO DA PLATAFORMA
+    // =========================================
+
+    function getPlatform() {
+      const ua = navigator.userAgent || '';
+
+      if (/android/i.test(ua)) {
+        return 'android';
+      }
+
+      if (
+        /iPhone|iPad|iPod/i.test(ua) ||
+        (
+          navigator.platform === 'MacIntel' &&
+          navigator.maxTouchPoints > 1
+        )
+      ) {
+        return 'ios';
+      }
+
+      return 'desktop';
+    }
+
+    // =========================================
+    // EXTRAÇÃO DO RECURSO
+    // =========================================
+
+    function getResourceFromUrl() {
+      const match = window.location.pathname.match(
+        /^\/app\/([^/]+)\/?$/
+      );
+
+      if (!match) {
+        return null;
+      }
+
+      try {
+        return decodeURIComponent(match[1]).toLowerCase();
+      } catch {
+        return null;
+      }
+    }
+
+    // =========================================
+    // CONFIGURAÇÃO DO CONTEÚDO
+    // =========================================
+
+    function configureResource() {
+      const resource = RESOURCES[currentResource];
+
+      if (!resource) {
+        elements.error.classList.add('visible');
+
+        elements.title.textContent = 'Conteúdo não encontrado';
+
+        elements.description.textContent =
+          'Não conseguimos identificar o conteúdo que você deseja acessar.';
+
+        elements.resourceTitle.textContent =
+          'Acesse o aplicativo Sua Luz';
+
+        elements.resourceDescription.textContent =
+          'Baixe o aplicativo para conhecer todos os nossos serviços.';
+
+        return false;
+      }
+
+      elements.title.innerHTML =
+        `${resource.title}. <span>Na palma da sua mão.</span>`;
+
+      elements.description.textContent =
+        resource.description;
+
+      elements.resourceTitle.textContent =
+        resource.title;
+
+      elements.resourceDescription.textContent =
+        resource.description;
+
+      return true;
+    }
+
+    // =========================================
+    // FALLBACK
+    // =========================================
+
+    function showFallback() {
+      elements.status.classList.remove('visible');
+
+      elements.androidButton.href = CONFIG.androidStore;
+      elements.iosButton.href = CONFIG.iosStore;
+
+      // Prioriza a loja correspondente à plataforma.
+      if (currentPlatform === 'android') {
+        elements.androidButton.classList.remove('hidden');
+        elements.iosButton.classList.add('hidden');
+      } else if (currentPlatform === 'ios') {
+        elements.iosButton.classList.remove('hidden');
+        elements.androidButton.classList.add('hidden');
+      } else {
+        elements.androidButton.classList.remove('hidden');
+        elements.iosButton.classList.remove('hidden');
+      }
+    }
+
+    // =========================================
+    // URL DE FALLBACK DO ANDROID
+    // =========================================
+
+    function getFallbackUrl() {
+      const url = new URL(window.location.href);
+
+      // Impede nova tentativa automática de abertura.
+      url.searchParams.set('fallback', '1');
+
+      return url.toString();
+    }
+
+    // =========================================
+    // ABERTURA DO APLICATIVO
+    // =========================================
+
+    function openAndroid() {
+      const fallbackUrl = encodeURIComponent(getFallbackUrl());
+
+      const search = window.location.search;
+
+      const intentUrl =
+        `intent://open/${encodeURIComponent(currentResource)}` +
+        `${search && !search.includes('fallback=1') ? search : ''}` +
+        `#Intent;scheme=${CONFIG.scheme};` +
+        `package=${CONFIG.androidPackage};` +
+        `S.browser_fallback_url=${fallbackUrl};end`;
+
+      window.location.assign(intentUrl);
+    }
+
+    function openIOS() {
+      if (appOpenAttempted) {
+        return;
+      }
+
+      appOpenAttempted = true;
+      appOpened = false;
+
+      elements.status.classList.add('visible');
+
+      const onVisibilityChange = () => {
+        if (document.hidden) {
+          appOpened = true;
+          clearTimeout(fallbackTimer);
+        }
+      };
+
+      document.addEventListener(
+        'visibilitychange',
+        onVisibilityChange
+      );
+
+      const appUrl =
+        `${CONFIG.scheme}://open/${encodeURIComponent(currentResource)}` +
+        window.location.search;
+
+      window.location.href = appUrl;
+
+      fallbackTimer = setTimeout(() => {
+        document.removeEventListener(
+          'visibilitychange',
+          onVisibilityChange
+        );
+
+        if (!appOpened && !document.hidden) {
+          showFallback();
+        }
+      }, CONFIG.fallbackDelay);
+    }
+
+    // =========================================
+    // TENTAR NOVAMENTE
+    // =========================================
+
+    function retryOpenApp() {
+      if (currentPlatform === 'android') {
+        openAndroid();
+      }
+
+      if (currentPlatform === 'ios') {
+        appOpenAttempted = false;
+        openIOS();
+      }
+    }
+
+    // =========================================
+    // INICIALIZAÇÃO
+    // =========================================
+
+    function initialize() {
+      currentPlatform = getPlatform();
+      currentResource = getResourceFromUrl();
+
+      const isValidResource = configureResource();
+
+      if (!isValidResource) {
+        showFallback();
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+
+      // O Android retornou para a página porque não encontrou o app.
+      if (params.get('fallback') === '1') {
+        showFallback();
+        return;
+      }
+
+      if (currentPlatform === 'android') {
+        openAndroid();
+        return;
+      }
+
+      if (currentPlatform === 'ios') {
+        openIOS();
+        return;
+      }
+
+      // Desktop: exibe as duas lojas.
+      showFallback();
+    }
+
+    // =========================================
+    // EVENTOS
+    // =========================================
+
+    elements.retryButton.addEventListener(
+      'click',
+      retryOpenApp
+    );
+
+    initialize();
+  </script>
+
+</body>
+</html>
