@@ -1096,19 +1096,11 @@
     // =========================================
 
     function getResourceFromUrl() {
-      const match = window.location.pathname.match(
-        /^\/app\/([^/]+)\/?$/
+      const params = new URLSearchParams(
+        window.location.search
       );
 
-      if (!match) {
-        return null;
-      }
-
-      try {
-        return decodeURIComponent(match[1]).toLowerCase();
-      } catch {
-        return null;
-      }
+      return params.get('resource')?.toLowerCase() || null;
     }
 
     // =========================================
@@ -1180,7 +1172,6 @@
     function getFallbackUrl() {
       const url = new URL(window.location.href);
 
-      // Impede nova tentativa automática de abertura.
       url.searchParams.set('fallback', '1');
 
       return url.toString();
